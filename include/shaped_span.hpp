@@ -202,10 +202,11 @@ public:
         @param shape New shape of the data.
     */
     [[nodiscard]] constexpr auto
-    view_as(const shape auto& shape) const noexcept
+    view_as(const shape auto& new_shape) const noexcept
     {
-        assert(shape.size() == m_shape.size());
-        return ShapedSpan<element_type, decltype(shape)>(m_data, shape);
+        assert(new_shape.size() == m_shape.size());
+        using NewShape = std::remove_cvref_t<decltype(new_shape)>;
+        return ShapedSpan<element_type, NewShape>(m_data, new_shape);
     }
 
     template <typename T>
