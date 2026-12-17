@@ -206,7 +206,8 @@ public:
     view_as(const shape auto& new_shape) noexcept
     {
         assert(m_shape.size() == new_shape.size());
-        return ShapedSpan<value_type, decltype(new_shape)>(m_data.data(), new_shape);
+        using NewShape = std::remove_cvref_t<decltype(new_shape)>;
+        return ShapedSpan<value_type, NewShape>(m_data.data(), new_shape);
     }
 
     /**
