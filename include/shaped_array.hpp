@@ -278,7 +278,11 @@ public:
         @brief Extent of a tensor-like view along a given dimension.
     */
     [[nodiscard]] constexpr size_type
-    extent(size_type i) const noexcept requires tensor_shaped<shape_type>
+    extent(size_type i) const noexcept
+        requires requires (shape_type shape, size_type i)
+        {
+            { shape.extent(i) } -> std::same_as<size_type>;
+        }
     {
         return m_shape.extent(i);
     }
@@ -287,9 +291,12 @@ public:
         @brief Extent of a tensor-like view along a given dimension.
     */
     template <size_type I>
-        requires (I < rank)
     [[nodiscard]] constexpr size_type
-    extent() const noexcept requires tensor_shaped<shape_type>
+    extent() const noexcept
+        requires requires (shape_type shape)
+        {
+            { shape.template extent<I>() } -> std::same_as<size_type>;
+        }
     {
         return m_shape.template extent<I>();
     }
@@ -584,7 +591,11 @@ public:
         @brief Extent of a tensor-like view along a given dimension.
     */
     [[nodiscard]] constexpr size_type
-    extent(size_type i) const noexcept requires tensor_shaped<shape_type>
+    extent(size_type i) const noexcept
+        requires requires (shape_type shape, size_type i)
+        {
+            { shape.extent(i) } -> std::same_as<size_type>;
+        }
     {
         return shape_type::extent(i);
     }
@@ -593,9 +604,12 @@ public:
         @brief Extent of a tensor-like view along a given dimension.
     */
     template <size_type I>
-        requires (I < rank)
-    [[nodiscard]] consteval size_type
-    extent() noexcept requires tensor_shaped<shape_type>
+    [[nodiscard]] constexpr size_type
+    extent() noexcept
+        requires requires (shape_type shape)
+        {
+            { shape.template extent<I>() } -> std::same_as<size_type>;
+        }
     {
         return shape_type::template extent<I>();
     }

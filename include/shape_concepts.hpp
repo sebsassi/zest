@@ -130,9 +130,10 @@ concept contiguous_sequence_buffer = shaped_contiguous_buffer<T> && sequence_sha
 */
 template <typename T>
 concept tensor_shaped
-    =  requires (T x, std::remove_cvref_t<T>::size_type i)
+    = requires (T x)
     {
-        { x.extent(i) } -> std::same_as<typename std::remove_cvref_t<T>::size_type>;
+        { x.template extent<std::remove_cvref_t<T>::rank - 1>() }
+            -> std::same_as<typename std::remove_cvref_t<T>::size_type>;
     };
 
 /**
