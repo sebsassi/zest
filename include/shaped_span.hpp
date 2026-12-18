@@ -87,14 +87,22 @@ public:
         const element_type, typename shape_type::template subshape_type<N>>;
 
     static constexpr size_type rank = shape_type::rank;
+    static constexpr size_type linear_extent = shape_type::linear_extent;
 
     constexpr ShapedSpan() = default;
 
     /**
+        @brief Construct a shaped span of static extents from pointer to data.
+
+        @param data Pointer to the beginning of the data.
+    */
+    constexpr ShapedSpan(pointer data)
+        requires (shape_type::linear_extent == std::dynamic_extent)
+        m_data{data} {}
+
+    /**
         @brief Construct a shaped span from a pointer to data and extents of
         the shape.
-
-        @tparam ExtentTypes Types of the extents of the shape.
 
         @param data Pointer to the beginning of the data.
         @param extents Extents of the shape.
