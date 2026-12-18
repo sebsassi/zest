@@ -97,7 +97,7 @@ public:
         @param data Pointer to the beginning of the data.
     */
     constexpr ShapedSpan(pointer data)
-        requires (shape_type::linear_extent == std::dynamic_extent)
+        requires (shape_type::linear_extent == std::dynamic_extent):
         m_data{data} {}
 
     /**
