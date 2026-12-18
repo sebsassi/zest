@@ -34,7 +34,8 @@ namespace zest::zt
 template <typename T, std::size_t inner_rank>
 concept has_inner_rank
     = has_inner_tensor_structure<
-            T, ((indexing_of<T>() == Indexing::zero_based) ? 4 : 3), inner_rank>;
+            T, ((indexing_of<T>() == Indexing::zero_based) ? 4 : 3), inner_rank>
+        || has_inner_tensor_structure<T, 1, inner_rank>;
 
 template <typename T, Indexing indexing>
 concept anisotropic_zernike_shape
