@@ -928,17 +928,12 @@ public:
         @brief Order paramter of the shape if the outer shape is a sequenced
         shape.
     */
-<<<<<<< HEAD
     [[nodiscard]] constexpr size_type
     order() const noexcept
         requires
             requires (OuterShape shape) {
                 { shape.order() } -> std::same_as<size_type>;
             }
-=======
-    [[nodiscard]] constexpr OuterShape::size_type
-    order() const noexcept requires sequence_shaped<OuterShape>
->>>>>>> dc7d94c (fix order type and has_inner_rank concept)
     {
         return m_shapes.first.order();
     }
