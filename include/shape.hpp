@@ -35,6 +35,9 @@ SOFTWARE.
 namespace zest
 {
 
+template <typename T>
+inline constexpr shape_rank = std::remove_cvref_t<T>::rank;
+
 /**
     @brief Communicates that an object has no underlying shape.
 

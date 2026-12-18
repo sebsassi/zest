@@ -84,6 +84,10 @@ concept shaped_contiguous_buffer
         typename std::remove_cvref_t<T>::index_range;
         typename std::remove_cvref_t<T>::view;
         typename std::remove_cvref_t<T>::const_view;
+
+        requires std::same_as<
+            std::remove_const_t<decltype(std::remove_cvref_t<T>::rank)>,
+            typename std::remove_cvref_t<T>::size_type>;
     }
     && requires (std::remove_cvref_t<T> x)
     {
@@ -113,6 +117,12 @@ concept sequence_shaped = requires (T x)
     };
 
 /**
+    @brief Check if a type models a buffer with sequenced shape.
+*/
+template <typename T>
+concept contiguous_sequence_buffer = shaped_contiguous_buffer<T> && sequence_shaped<T>;
+
+/**
     @brief Check if a type looks tensor shaped.
 
     A tensor shaped array has extents, which are independent of where we are in
@@ -124,6 +134,12 @@ concept tensor_shaped
     {
         { x.extent(i) } -> std::same_as<typename std::remove_cvref_t<T>::size_type>;
     };
+
+/**
+    @brief Check if a type models a tensor shaped buffer.
+*/
+template <typename T>
+concept contiguous_tensor_buffer = shaped_contiguous_buffer<T> && tensor_shaped<T>;
 
 /**
     @brief Check if a shape has inner tensor structure.
